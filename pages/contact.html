@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact Us | Paradise Hotel</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#f4f4f4;
+color:#333;
+}
+
+header{
+background:#0d6efd;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+nav{
+margin-top:10px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:0 15px;
+font-weight:bold;
+}
+
+.hero{
+height:320px;
+background:url("https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=1600") center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:42px;
+font-weight:bold;
+color:white;
+text-shadow:2px 2px 5px black;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:40px auto;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+}
+
+.info{
+
+background:white;
+
+padding:30px;
+
+border-radius:10px;
+
+box-shadow:0 5px 18px rgba(0,0,0,.15);
+
+}
+
+.info h2{
+
+color:#0d6efd;
+
+margin-bottom:20px;
+
+}
+
+.info p{
+
+font-size:18px;
+
+margin:15px 0;
+
+}
+
+.form{
+
+background:white;
+
+padding:30px;
+
+border-radius:10px;
+
+box-shadow:0 5px 18px rgba(0,0,0,.15);
+
+}
+
+.form h2{
+
+color:#0d6efd;
+
+margin-bottom:20px;
+
+}
+
+input,
+textarea{
+
+width:100%;
+
+padding:14px;
+
+margin:12px 0;
+
+font-size:16px;
+
+border:1px solid #ccc;
+
+border-radius:8px;
+
+}
+
+textarea{
+
+height:150px;
+
+resize:none;
+
+}
+
+button{
+
+width:100%;
+
+padding:15px;
+
+font-size:18px;
+
+background:#198754;
+
+color:white;
+
+border:none;
+
+border-radius:8px;
+
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#146c43;
+
+}
+
+footer{
+
+margin-top:50px;
+
+background:#0d6efd;
+
+color:white;
+
+text-align:center;
+
+padding:20px;
+
+}
+
+@media(max-width:850px){
+
+.container{
+
+grid-template-columns:1fr;
+
+}
+
+.hero{
+
+font-size:30px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Paradise Hotel</h1>
+
+<nav>
+
+<a href="../index.html">Home</a>
+
+<a href="rooms.html">Rooms</a>
+
+<a href="booking.html">Booking</a>
+
+<a href="about.html">About</a>
+
+<a href="login.html">Login</a>
+
+</nav>
+
+</header>
+
+<div class="hero">
+
+Contact Paradise Hotel
+
+</div>
+
+<div class="container">
+
+<div class="info">
+
+<h2>Get In Touch</h2>
+
+<p><strong>📍 Address:</strong><br>
+123 Paradise Street,<br>
+Hyderabad, Telangana, India</p>
+
+<p><strong>📞 Phone:</strong><br>
++91 98765 43210</p>
+
+<p><strong>📧 Email:</strong><br>
+info@paradisehotel.com</p>
+
+<p><strong>🕒 Working Hours:</strong><br>
+Monday - Sunday<br>
+Open 24 Hours</p>
+
+</div>
+
+<div class="form">
+
+<h2>Send a Message</h2>
+
+<form id="contactForm">
+
+<input
+type="text"
+id="name"
+placeholder="Your Name"
+required>
+
+<input
+type="email"
+id="email"
+placeholder="Your Email"
+required>
+
+<input
+type="text"
+id="subject"
+placeholder="Subject"
+required>
+
+<textarea
+id="message"
+placeholder="Write your message..."
+required></textarea>
+
+<button type="submit">
+
+Send Message
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>© 2026 Paradise Hotel. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let messages=JSON.parse(localStorage.getItem("hotelMessages")) || [];
+
+messages.push({
+
+name:document.getElementById("name").value,
+
+email:document.getElementById("email").value,
+
+subject:document.getElementById("subject").value,
+
+message:document.getElementById("message").value
+
+});
+
+localStorage.setItem("hotelMessages",JSON.stringify(messages));
+
+alert("Thank you! Your message has been sent successfully.");
+
+this.reset();
+
+});
+
+</script>
+
+</body>
+
+</html>

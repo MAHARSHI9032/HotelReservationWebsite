@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paradise Hotel | Reservation System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<header>
+    <div class="logo">🏨 Paradise Hotel</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#booking">Booking</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>Luxury Stay Starts Here</h1>
+
+        <p>
+            Experience premium comfort with world-class hospitality.
+        </p>
+
+        <a href="#booking">
+            <button>Book Now</button>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- About -->
+
+<section id="about">
+
+<h2>About Us</h2>
+
+<p class="about-text">
+
+Paradise Hotel offers luxurious rooms,
+excellent hospitality,
+24/7 room service,
+free Wi-Fi,
+swimming pool,
+spa,
+restaurant,
+conference halls,
+gym,
+airport pickup
+and much more.
+
+Our mission is to provide the best stay experience
+at an affordable price.
+
+</p>
+
+</section>
+
+<!-- Rooms -->
+
+<section id="rooms">
+
+<h2>Our Rooms</h2>
+
+<div class="rooms">
+
+<div class="room-card">
+
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600">
+
+<h3>Standard Room</h3>
+
+<p>Room No : 101</p>
+
+<p>₹1500 / Night</p>
+
+<p>✔ Free WiFi</p>
+
+<p>✔ TV</p>
+
+<p>✔ Breakfast</p>
+
+</div>
+
+<div class="room-card">
+
+<img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=600">
+
+<h3>Deluxe Room</h3>
+
+<p>Room No : 102</p>
+
+<p>₹2500 / Night</p>
+
+<p>✔ AC</p>
+
+<p>✔ TV</p>
+
+<p>✔ Breakfast</p>
+
+<p>✔ Balcony</p>
+
+</div>
+
+<div class="room-card">
+
+<img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600">
+
+<h3>Suite Room</h3>
+
+<p>Room No : 103</p>
+
+<p>₹5000 / Night</p>
+
+<p>✔ Luxury Bed</p>
+
+<p>✔ Jacuzzi</p>
+
+<p>✔ Smart TV</p>
+
+<p>✔ Mini Bar</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Booking -->
+
+<section id="booking">
+
+<h2>Book Your Room</h2>
+
+<form id="bookingForm">
+
+<input
+type="text"
+id="name"
+placeholder="Customer Name"
+required>
+
+<input
+type="email"
+id="email"
+placeholder="Email"
+required>
+
+<input
+type="tel"
+id="phone"
+placeholder="Phone Number"
+required>
+
+<input
+type="date"
+id="checkin"
+required>
+
+<input
+type="date"
+id="checkout"
+required>
+
+<select id="room">
+
+<option value="">Choose Room</option>
+
+<option>Standard Room - 101</option>
+
+<option>Deluxe Room - 102</option>
+
+<option>Suite Room - 103</option>
+
+</select>
+
+<textarea
+id="message"
+rows="5"
+placeholder="Special Requests"></textarea>
+
+<button type="submit">
+
+Confirm Booking
+
+</button>
+
+</form>
+
+</section>
+
+<!-- Booking History -->
+
+<section>
+
+<h2>Booking History</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Name</th>
+
+<th>Phone</th>
+
+<th>Room</th>
+
+<th>Check In</th>
+
+<th>Check Out</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="bookingTable">
+
+</tbody>
+
+</table>
+
+</section>
+
+<!-- Gallery -->
+
+<section id="gallery">
+
+<h2>Hotel Gallery</h2>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=500">
+
+<img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=500">
+
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=500">
+
+<img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=500">
+
+<img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=500">
+
+<img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=500">
+
+</div>
+
+</section>
+
+<!-- Contact -->
+
+<section id="contact">
+
+<h2>Contact Us</h2>
+
+<div class="contact-box">
+
+<p><strong>📍 Address:</strong> Tirupati, Andhra Pradesh</p>
+
+<p><strong>📞 Phone:</strong> +91 9876543210</p>
+
+<p><strong>✉ Email:</strong> paradisehotel@gmail.com</p>
+
+<p><strong>🕒 Open:</strong> 24 Hours</p>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+
+© 2026 Paradise Hotel Reservation System
+
+</p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

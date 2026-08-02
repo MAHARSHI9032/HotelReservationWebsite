@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Book Your Stay | Paradise Hotel</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#f4f4f4;
+}
+
+header{
+background:#0d6efd;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+header nav{
+margin-top:10px;
+}
+
+header nav a{
+color:white;
+text-decoration:none;
+margin:0 15px;
+font-weight:bold;
+}
+
+.container{
+width:90%;
+max-width:1100px;
+margin:40px auto;
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:30px;
+}
+
+.form-box{
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 5px 18px rgba(0,0,0,.15);
+}
+
+.form-box h2{
+margin-bottom:20px;
+color:#0d6efd;
+}
+
+.input-group{
+margin-bottom:18px;
+}
+
+label{
+display:block;
+margin-bottom:6px;
+font-weight:bold;
+}
+
+input,
+select,
+textarea{
+width:100%;
+padding:12px;
+font-size:16px;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+button{
+width:100%;
+padding:15px;
+background:#198754;
+color:white;
+border:none;
+font-size:18px;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#146c43;
+}
+
+.summary{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 5px 18px rgba(0,0,0,.15);
+height:fit-content;
+}
+
+.summary h2{
+color:#0d6efd;
+margin-bottom:20px;
+}
+
+.summary p{
+margin:12px 0;
+font-size:17px;
+}
+
+table{
+width:100%;
+margin-top:40px;
+border-collapse:collapse;
+background:white;
+box-shadow:0 5px 18px rgba(0,0,0,.15);
+}
+
+th{
+background:#0d6efd;
+color:white;
+padding:12px;
+}
+
+td{
+padding:12px;
+text-align:center;
+border:1px solid #ddd;
+}
+
+.cancel-btn{
+background:red;
+padding:8px 12px;
+border:none;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+footer{
+margin-top:50px;
+background:#0d6efd;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+@media(max-width:900px){
+
+.container{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Paradise Hotel Booking</h1>
+
+<nav>
+
+<a href="../index.html">Home</a>
+
+<a href="rooms.html">Rooms</a>
+
+<a href="about.html">About</a>
+
+<a href="contact.html">Contact</a>
+
+</nav>
+
+</header>
+
+<div class="container">
+
+<div class="form-box">
+
+<h2>Reservation Form</h2>
+
+<form id="bookingForm">
+
+<div class="input-group">
+
+<label>Full Name</label>
+
+<input
+type="text"
+id="name"
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>Email</label>
+
+<input
+type="email"
+id="email"
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>Phone Number</label>
+
+<input
+type="tel"
+id="phone"
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>Select Room</label>
+
+<select id="room">
+
+<option>Deluxe Room</option>
+<option>Executive Room</option>
+<option>Premium Suite</option>
+<option>Family Room</option>
+<option>Ocean View Room</option>
+<option>Presidential Suite</option>
+<option>Honeymoon Suite</option>
+<option>Business Room</option>
+<option>Royal Suite</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>Check-In Date</label>
+
+<input
+type="date"
+id="checkin"
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>Check-Out Date</label>
+
+<input
+type="date"
+id="checkout"
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>Guests</label>
+
+<input
+type="number"
+id="guests"
+min="1"
+max="10"
+value="1"
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>Special Requests</label>
+
+<textarea id="request"></textarea>
+
+</div>
+
+<button type="submit">
+
+Confirm Booking
+
+</button>
+
+</form>
+
+</div>
+
+<div class="summary">
+
+<h2>Booking Summary</h2>
+
+<p><strong>Name:</strong> <span id="sName">-</span></p>
+
+<p><strong>Room:</strong> <span id="sRoom">-</span></p>
+
+<p><strong>Check-In:</strong> <span id="sIn">-</span></p>
+
+<p><strong>Check-Out:</strong> <span id="sOut">-</span></p>
+
+<p><strong>Guests:</strong> <span id="sGuests">-</span></p>
+
+</div>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Name</th>
+
+<th>Room</th>
+
+<th>Check-In</th>
+
+<th>Check-Out</th>
+
+<th>Guests</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="bookingTable">
+</tbody>
+
+</table>
+
+<footer>
+
+<p>© 2026 Paradise Hotel. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+
+let bookingForm=document.getElementById("bookingForm");
+
+let bookingTable=document.getElementById("bookingTable");
+
+let bookings=JSON.parse(localStorage.getItem("hotelBookings")) || [];
+
+function displayBookings(){
+
+bookingTable.innerHTML="";
+
+bookings.forEach((booking,index)=>{
+
+bookingTable.innerHTML+=`
+
+<tr>
+
+<td>${booking.name}</td>
+
+<td>${booking.room}</td>
+
+<td>${booking.checkin}</td>
+
+<td>${booking.checkout}</td>
+
+<td>${booking.guests}</td>
+
+<td>
+
+<button class="cancel-btn" onclick="deleteBooking(${index})">
+
+Cancel
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+displayBookings();
+
+bookingForm.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let booking={
+
+name:document.getElementById("name").value,
+
+email:document.getElementById("email").value,
+
+phone:document.getElementById("phone").value,
+
+room:document.getElementById("room").value,
+
+checkin:document.getElementById("checkin").value,
+
+checkout:document.getElementById("checkout").value,
+
+guests:document.getElementById("guests").value,
+
+request:document.getElementById("request").value
+
+};
+
+document.getElementById("sName").textContent=booking.name;
+
+document.getElementById("sRoom").textContent=booking.room;
+
+document.getElementById("sIn").textContent=booking.checkin;
+
+document.getElementById("sOut").textContent=booking.checkout;
+
+document.getElementById("sGuests").textContent=booking.guests;
+
+bookings.push(booking);
+
+localStorage.setItem("hotelBookings",JSON.stringify(bookings));
+
+displayBookings();
+
+alert("Booking Confirmed Successfully!");
+
+bookingForm.reset();
+
+});
+
+function deleteBooking(index){
+
+if(confirm("Are you sure you want to cancel this booking?")){
+
+bookings.splice(index,1);
+
+localStorage.setItem("hotelBookings",JSON.stringify(bookings));
+
+displayBookings();
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sign Up | Paradise Hotel</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+url("https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1600");
+
+background-size:cover;
+
+background-position:center;
+
+}
+
+.signup-box{
+
+width:450px;
+
+background:white;
+
+padding:40px;
+
+border-radius:15px;
+
+box-shadow:0 0 20px rgba(0,0,0,.3);
+
+}
+
+h1{
+
+text-align:center;
+
+color:#0d6efd;
+
+margin-bottom:25px;
+
+}
+
+input{
+
+width:100%;
+
+padding:14px;
+
+margin:12px 0;
+
+font-size:17px;
+
+border:1px solid #ccc;
+
+border-radius:8px;
+
+}
+
+button{
+
+width:100%;
+
+padding:15px;
+
+background:#198754;
+
+color:white;
+
+font-size:18px;
+
+border:none;
+
+border-radius:8px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+background:#146c43;
+
+}
+
+p{
+
+text-align:center;
+
+margin-top:20px;
+
+}
+
+a{
+
+text-decoration:none;
+
+color:#0d6efd;
+
+font-weight:bold;
+
+}
+
+.home{
+
+display:block;
+
+text-align:center;
+
+margin-top:20px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="signup-box">
+
+<h1>Create Account</h1>
+
+<form id="signupForm">
+
+<input
+type="text"
+id="fullname"
+placeholder="Full Name"
+required>
+
+<input
+type="email"
+id="email"
+placeholder="Email"
+required>
+
+<input
+type="text"
+id="username"
+placeholder="Username"
+required>
+
+<input
+type="password"
+id="password"
+placeholder="Password"
+required>
+
+<input
+type="password"
+id="confirmPassword"
+placeholder="Confirm Password"
+required>
+
+<button type="submit">
+
+Create Account
+
+</button>
+
+</form>
+
+<p>
+
+Already have an account?
+
+<a href="login.html">
+
+Login
+
+</a>
+
+</p>
+
+<a class="home" href="../index.html">
+
+⬅ Back to Home
+
+</a>
+
+</div>
+
+<script>
+
+document.getElementById("signupForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let fullname=document.getElementById("fullname").value.trim();
+
+let email=document.getElementById("email").value.trim();
+
+let username=document.getElementById("username").value.trim();
+
+let password=document.getElementById("password").value;
+
+let confirm=document.getElementById("confirmPassword").value;
+
+if(password!==confirm){
+
+alert("Passwords do not match!");
+
+return;
+
+}
+
+let user={
+
+fullname:fullname,
+
+email:email,
+
+username:username,
+
+password:password
+
+};
+
+localStorage.setItem("hotelUser",JSON.stringify(user));
+
+alert("Account Created Successfully!");
+
+window.location="login.html";
+
+});
+
+</script>
+
+</body>
+
+</html>
